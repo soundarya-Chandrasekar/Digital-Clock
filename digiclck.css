@@ -1,0 +1,30 @@
+body {
+    background-image: linear-gradient(to bottom right, blue, pink);
+    /* background-image: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet); */
+
+
+}
+
+.container {
+    font-size: 40px;
+    font-weight: bold;
+    /* text-align: center;
+    margin: 250px auto; */
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#wrapper {
+    border: 3px solid white;
+    /* border-color: black;
+    border-width: 20px; */
+    padding: 1rem;
+}
+
+#ampm {
+    font-size: 30px;
+}

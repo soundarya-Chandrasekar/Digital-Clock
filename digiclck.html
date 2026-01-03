@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <link rel="stylesheet" href="digiclck.css">
+</head>
+
+<body>
+    <div class="container">
+        <div id="wrapper">
+            <span id="hour">00</span>
+            <span>:</span>
+            <span id="mins">00</span>
+            <span>:</span>
+            <span id="second">00</span>
+            <span id="ampm">AM</span>
+        </div>
+    </div>
+
+    <script>
+        let word = document.getElementById("ampm")
+
+        function displaytime() {
+            let datetime = new Date();  // gives current date and time,,to update frequently it was given inside func
+
+            let hr = datetime.getHours();   //unable to call here becaz 0 is string.. when we check if condition it collapse
+            let min = padzero(datetime.getMinutes());  //padtime() is called and getmin is paased as arguement to num
+            let sec = padzero(datetime.getSeconds());
+            if (hr > 12) {
+                hr = hr - 12     //gives time in normal format ie.not in 24hr format Eg: 13:00
+                word.innerHTML = 'PM'  //if time greater than 12 then pm 
+            }
+
+            document.getElementById("hour").innerHTML = padzero(hr)  // unable to call padzero before if cond check..so after condition meet we add 0
+            document.getElementById("mins").innerHTML = min
+            document.getElementById("second").innerHTML = sec
+
+            function padzero(num) {
+                return num < 10 ? "0" + num : num    //if num ie.time less than 10 add 0 in front..0+num(time) or only time
+            }                  // here "0" is stored as String
+
+        }
+        setInterval(displaytime, 500)  // 500 milisec once displaytime func ah call pani vtum so that time keep on updating
+
+    </script>
+</body>
+
+</html>   
